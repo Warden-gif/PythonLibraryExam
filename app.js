@@ -1,6 +1,6 @@
 // Вставьте свои значения: Supabase → Project Settings → API (только anon / publishable key!)
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_KEY = 'YOUR-ANON-KEY';
+const SUPABASE_URL = 'https://kkrtebtpdtjfuygosctc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_2cs7T_Q94MyadnEUsg0v4Q_syAihz9e';
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = id => document.getElementById(id);
