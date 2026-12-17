@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Self-tests</title>
+<h1>Self-tests</h1><ul id="out"></ul>
+<script src="logic.js"></script>
+<script>
+function test(name, ok) {
+  const li = document.createElement('li');
+  li.textContent = (ok ? 'PASS ' : 'FAIL ') + name;
+  li.style.color = ok ? 'green' : 'red';
+  out.append(li);
+}
+const book = { id: 1, title: 'Abai Zholy', author: 'Auezov', copies: 1 };
+const loan = (book_id, member_id) => ({ book_id, member_id, due_date: '2026-01-15', returned_at: null });
+test('Срок возврата через 14 дней', addDays('2026-12-25', 14) === '2027-01-08');
+test('Нет выдачи без свободной копии', borrowError(book, 2, [loan(1, 1)]) !== null);
+test('Не больше 3 книг', borrowError(book, 1, [loan(7, 1), loan(8, 1), loan(9, 1)]) !== null);
+test('Просрочка определяется', isOverdue(loan(1, 1), '2026-01-16') && !isOverdue(loan(1, 1), '2026-01-15'));
+test('Поиск по автору', searchBooks([book], 'auez').length === 1);
+</script></html>

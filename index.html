@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Школьная библиотека</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@500;700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Школьная библиотека</h1>
+  <p>Выдача и возврат книг в одном месте. Срок 14 дней, не больше трёх книг на читателя.</p>
+  <dl>
+    <div><dt>Всего экземпляров</dt><dd id="sBooks">0</dd></div>
+    <div><dt>На руках</dt><dd id="sOut">0</dd></div>
+    <div><dt>Просрочено</dt><dd id="sLate">0</dd></div>
+    <div><dt>Читателей</dt><dd id="sMembers">0</dd></div>
+  </dl>
+</header>
+<p id="status" role="status">Загрузка…</p>
+<main>
+<section class="wide">
+    <h2>Книги</h2>
+    <label>Поиск по названию или автору<input id="search" type="search"></label>
+    <ul id="books"></ul>
+  </section>
+  <section class="wide">
+    <h2>Выданные книги</h2>
+    <ul id="loans"></ul>
+  </section>
+  <section>
+    <h2>Новая книга</h2>
+    <form id="bookForm">
+      <label>Название<input name="title" required></label>
+      <label>Автор<input name="author" required></label>
+      <label>Копий<input name="copies" type="number" min="1" value="1" required></label>
+      <button>Добавить книгу</button>
+    </form>
+  </section>
+  <section>
+    <h2>Новый читатель</h2>
+    <form id="memberForm">
+      <label>Имя<input name="name" required></label>
+      <button>Добавить читателя</button>
+    </form>
+    <h2>Выдать книгу</h2>
+    <form id="loanForm">
+      <label>Книга<select name="book" required></select></label>
+      <label>Читатель<select name="member" required></select></label>
+      <button>Выдать</button>
+    </form>
+  </section>
+  </main>
+<footer>Автор: ВАШЕ ИМЯ</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
